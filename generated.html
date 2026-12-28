@@ -59,8 +59,16 @@ f.onsubmit=e=>{
  window.addEventListener('pageshow',()=>{try{const val=localStorage.getItem('oge-theme');if(val)apply(val)}catch{}})
 })()
 </script>
-<style>header nav{flex-wrap:wrap}#copySet+button{margin-left:0}.copyOne{font:15px Arial;padding:8px 12px;margin:4px 0}#copyNote{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#263449;color:#edf2fa;padding:12px 18px;border-radius:12px;z-index:1000;width:max-content;max-width:90vw}#copyNote:empty{display:none}@media print{.copyOne,#copyNote,#copySet{display:none!important}}</style><output id="copyNote" role="status"></output><header><nav><a href="./">← Изменить выбор</a><button id="copySet" disabled>Скопировать вариант</button><button class="copyOne" id="boardSet" disabled>Вариант картинкой</button><button class="copyOne" id="saveSet" disabled>Скачать PNG</button><button onclick="print()">Печать</button></nav></header>
-<div id="sheet"><h1>Мой вариант</h1><small id="state"></small><div class="jump"></div><div id="tasks"></div><footer>© 2027. ООО «Издательство «Национальное образование».<br>Копирование, распространение и использование в коммерческих целях без письменного разрешения правообладателя не допускается</footer></div>
+<style>header nav{flex-wrap:wrap}#copySet+button{margin-left:0}.copyOne{font:15px Arial;padding:8px 12px;margin:4px 0}#copyNote{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#263449;color:#edf2fa;padding:12px 18px;border-radius:12px;z-index:1000;width:max-content;max-width:90vw}#copyNote:empty{display:none}@media print{.copyOne,#copyNote,#copySet{display:none!important}}</style><output id="copyNote" role="status"></output><header><nav><a href="./">← Изменить выбор</a><button id="copySet" disabled>Скопировать вариант</button><button onclick="print()">Печать</button></nav></header>
+<div id="sheet"><h1>Мой вариант</h1>
+<style>
+#holstTools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0 18px;padding:14px;border:2px solid #8277db;border-radius:14px}
+#holstTools button{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:10px 16px;font:bold 16px Arial;margin:0}
+#holstTools #boardSet{background:#5042c8;color:white}
+@media(max-width:600px){#holstTools button{width:100%}}
+@media print{#holstTools{display:none!important}}
+</style>
+<div id="holstTools"><strong>Для доски «Холст»</strong><button id="boardSet" disabled>Вариант картинкой</button><button id="saveSet" disabled>Скачать PNG</button></div><small id="state"></small><div class="jump"></div><div id="tasks"></div><footer>© 2027. ООО «Издательство «Национальное образование».<br>Копирование, распространение и использование в коммерческих целях без письменного разрешения правообладателя не допускается</footer></div>
 <script>
 const banks=[(()=>{const pick='Запишите номера выбранных ответов.',match=': к каждой позиции, обозначенной буквой, подберите соответствующую позицию, обозначенную цифрой.',calc='При проведении расчётов для всех элементов, кроме хлора, используйте значения относительных атомных масс, выраженные целыми числами (A<sub>r</sub>(Cl) = 35,5).'
 const q=[null,
