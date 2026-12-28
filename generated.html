@@ -13,6 +13,34 @@ root.dataset.theme=mode
 #sheet,nav{max-width:900px;margin:auto}#sheet{padding:18px 14px 40px}article{margin:18px 0;scroll-margin-top:12px}nav button{margin-left:auto}nav{justify-content:space-between}.jump{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}.jump a{background:white;border-radius:9px;padding:9px;min-width:36px;text-align:center;text-decoration:none}.jump .filled{background:#caf3e7;color:#135343}article h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px}article details{font-size:15px}article details div{padding:0 12px 12px}article .item{padding:0}details article{margin:0}details article .ans{display:none}#sheet h1{margin-bottom:10px}
 @media print{#sheet{padding:0}.jump,details:not(.help),#state,article h3 a:last-child{display:none}article{margin:0;break-inside:avoid}a{text-decoration:none}textarea{display:none}td{height:30px}input{border:1px solid #444}article h3{margin:6px 0}.help{display:block}}
 </style><link rel="stylesheet" href="theme.css"><body class="exam"><div class="sitebar" role="banner"><div><a href="./">Химия • ОГЭ</a><a href="archive.html">Архив</a><button type="button" id="themeSwitch" role="switch" aria-label="Тёмная тема"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"></svg><span></span></button></div></div>
+<style>
+#lookup{display:flex;flex-wrap:nowrap;position:relative;align-items:center;gap:0;max-width:215px;min-width:0;margin:0}
+#lookup input{width:135px;min-width:0;flex:1;padding:9px 10px;margin:0;font:16px system-ui;text-align:left;background:#fff;color:#202947;border:1px solid #aeb6d1;border-radius:10px 0 0 10px;height:40px}
+#lookup button{width:auto;margin:0;height:40px;padding:0 12px;border:0;border-radius:0 10px 10px 0;background:#443b9e;color:white;font:600 14px system-ui;cursor:pointer}
+#lookup button:hover{background:#564abd}
+#lookup output:not(:empty){position:absolute;top:44px;right:0;width:235px;max-width:85vw;padding:12px;background:#472938;color:#ffe4eb;border-radius:10px;box-shadow:0 4px 14px #0003;font:15px system-ui}
+@media screen{html[data-theme=dark] #lookup input{background:#191d26;color:#d4d7e2;border-color:#485062}html[data-theme=dark] #lookup button{background:#454875;color:#e3e5f4}}
+@media(max-width:640px){.sitebar>div{height:auto;min-height:100px;flex-wrap:wrap;gap:6px;padding-block:6px!important}#lookup{order:5;flex:1 0 100%;max-width:none}#lookup input{width:100%}.home .build{top:104px}html{scroll-padding-top:126px}}
+</style>
+<script>
+(()=>{
+const f=document.createElement('form')
+f.id='lookup';f.setAttribute('role','search');f.setAttribute('aria-label','Проверка по номеру')
+f.innerHTML='<input aria-label="Номер задания в архиве" placeholder="№ задания" inputmode="numeric" autocomplete="off" maxlength="12"><button type="submit">Найти</button><output role="status"></output>'
+const btn=document.getElementById('themeSwitch')
+btn.before(f)
+const field=f.querySelector('input'),msg=f.querySelector('output')
+field.oninput=()=>msg.textContent=''
+field.onfocus=()=>field.select()
+field.onkeydown=e=>{if(e.key==='Escape'){msg.textContent='';field.blur()}}
+f.onsubmit=e=>{
+ e.preventDefault()
+ const value=field.value.trim().replace(/^№\s*/,'')
+ if(!/^\d{1,4}$/.test(value)||+value<1||+value>51){msg.textContent='Введите номер из архива от 1 до 51';field.focus();return}
+ location.href='check.html?id='+String(+value).padStart(4,'0')
+}
+})()
+</script>
 <script>
 (()=>{
  const btn=document.getElementById('themeSwitch'),root=document.documentElement
