@@ -59,7 +59,7 @@ f.onsubmit=e=>{
  window.addEventListener('pageshow',()=>{try{const val=localStorage.getItem('oge-theme');if(val)apply(val)}catch{}})
 })()
 </script>
-<header><nav><a href="./">← Изменить выбор</a><button onclick="print()">Печать</button></nav></header>
+<style>header nav{flex-wrap:wrap}#copySet+button{margin-left:0}.copyOne{font:15px Arial;padding:8px 12px;margin:4px 0}#copyNote{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#263449;color:#edf2fa;padding:12px 18px;border-radius:12px;z-index:1000;width:max-content;max-width:90vw}#copyNote:empty{display:none}@media print{.copyOne,#copyNote,#copySet{display:none!important}}</style><output id="copyNote" role="status"></output><header><nav><a href="./">← Изменить выбор</a><button id="copySet" disabled>Скопировать вариант</button><button onclick="print()">Печать</button></nav></header>
 <div id="sheet"><h1>Мой вариант</h1><small id="state"></small><div class="jump"></div><div id="tasks"></div><footer>© 2027. ООО «Издательство «Национальное образование».<br>Копирование, распространение и использование в коммерческих целях без письменного разрешения правообладателя не допускается</footer></div>
 <script>
 const banks=[(()=>{const pick='Запишите номера выбранных ответов.',match=': к каждой позиции, обозначенной буквой, подберите соответствующую позицию, обозначенную цифрой.',calc='При проведении расчётов для всех элементов, кроме хлора, используйте значения относительных атомных масс, выраженные целыми числами (A<sub>r</sub>(Cl) = 35,5).'
@@ -107,7 +107,7 @@ function draw(el){let c=el.getContext('2d');c.translate(220,220);c.lineWidth=3
 function circle(x,y,r,f){c.beginPath();c.arc(x,y,r,0,Math.PI*2);f?c.fill():c.stroke()}
 circle(0,0,36);c.font='italic 32px Georgia';c.fillText('+Z',-21,10);[90,148,200].forEach((r,j)=>{circle(0,0,r);let count=[2,8,4][j];for(let z=0;z<count;z++){let u=z*2*Math.PI/count;circle(r*Math.sin(u),r*Math.cos(u),12,true)}})}
 
-return {card,instructions,draw:draw}})(),
+return {card,instructions,previous:q[18][0],draw:draw}})(),
 (()=>{const pick='Запишите номера выбранных ответов.',match=': к каждой позиции, обозначенной буквой, подберите соответствующую позицию, обозначенную цифрой.',calc='При проведении расчётов для всех элементов, кроме хлора, используйте значения относительных атомных масс, выраженные целыми числами (A<sub>r</sub>(Cl) = 35,5).'
 const q=[null,
 ['Выберите два утверждения, в которых говорится о меди как о химическом элементе.','Первые изделия, сделанные из меди, датируют 9-м тысячелетием до н. э.|Растворы солей меди имеют голубой цвет.|Более устойчивой степенью окисления меди является +2.|Одним из методов получения меди является электролиз растворов.|Медь обладает высокой электро- и теплопроводностью.',pick],
@@ -153,7 +153,7 @@ return '<article><h3>Задание '+i+' <a class="id" href="check.html?id='+ui
 
 
 
-return {card,instructions,draw:null}})()]
+return {card,instructions,previous:q[18][0],draw:null}})()]
 const params=new URLSearchParams(location.search),ids=(params.get('ids')||'').split(',').map(Number)
 const state=document.getElementById('state'),tasks=document.getElementById('tasks'),jump=document.querySelector('.jump')
 function build(){
@@ -195,6 +195,107 @@ function build(){
  status()
 }
 build()
+const copySet=document.getElementById('copySet'),note=document.getElementById('copyNote')
+let noticeTimer
+function notifyCopy(msg){
+ clearTimeout(noticeTimer)
+ note.textContent=msg
+ noticeTimer=setTimeout(()=>note.textContent='',3600)
+}
+function boardCard(source){
+ const box=source.cloneNode(true)
+ box.removeAttribute('id')
+ box.querySelectorAll('button,a,details,.ans,input,textarea').forEach(n=>n.remove())
+ const heading=box.querySelector('h3')
+ heading.textContent=source.querySelector('h3').firstChild.textContent.trim()+' · '+source.querySelector('.id').textContent
+ const id=ids[Number(source.id.slice(5))-1]
+ if(id%23===19){
+  heading.insertAdjacentHTML('afterend','<p><b>Для расчёта используйте задание 18.</b> '+banks[id>23?1:0].previous+'</p>')
+ }
+ const canvas=box.querySelector('canvas')
+ if(canvas){
+  const img=new Image()
+  img.src=source.querySelector('canvas').toDataURL()
+  img.alt='[Модель атома — вставьте задание как изображение]'
+  img.width=260
+  img.style.display='block'
+  canvas.replaceWith(img)
+ }
+ box.querySelectorAll('.item span').forEach(n=>n.after(' '))
+ box.querySelectorAll('td,th').forEach(n=>n.style.cssText='border:1px solid #888;padding:5px')
+ box.querySelectorAll('table').forEach(n=>n.style.cssText='border-collapse:collapse;width:100%')
+ box.querySelectorAll('[class]').forEach(n=>n.removeAttribute('class'))
+ const div=document.createElement('div')
+ div.innerHTML=box.innerHTML
+ return div
+}
+function plainBoard(box){
+ const clone=box.cloneNode(true)
+ clone.querySelectorAll('img').forEach(n=>n.replaceWith('\n'+n.alt+'\n'))
+ clone.querySelectorAll('sub,sup').forEach(n=>{
+  const digits=n.tagName==='SUB'?'₀₁₂₃₄₅₆₇₈₉₊₋':'⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻'
+  n.replaceWith(n.textContent.replace(/[0-9+\-−]/g,c=>digits['0123456789+-'.indexOf(c==='−'?'-':c)]))
+ })
+ clone.querySelectorAll('center,p').forEach(n=>n.before('\n'))
+ clone.querySelectorAll('td,th').forEach(n=>n.after('\t'))
+ clone.querySelectorAll('center,div,p,h3,tr,br,strong,li').forEach(n=>n.after('\n'))
+ return clone.textContent.replace(/\n{3,}/g,'\n\n').trim()
+}
+async function boardImage(box){
+ const frame=document.createElement('div')
+ frame.style.cssText='position:fixed;left:-10000px;top:0'
+ document.body.append(frame)
+ const root=frame.attachShadow({mode:'open'})
+ const page=box.cloneNode(true)
+ page.style.cssText='box-sizing:border-box;width:820px;padding:24px;background:#f1f2f4;color:#192342;font:20px/1.55 Arial;overflow-wrap:anywhere'
+ root.append(page)
+ const h=page.offsetHeight+12
+ frame.remove()
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="820" height="'+h+'"><foreignObject width="100%" height="100%">'+new XMLSerializer().serializeToString(page)+'</foreignObject></svg>'
+ const image=new Image()
+ image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+ await image.decode()
+ const canvas=document.createElement('canvas')
+ canvas.width=1640
+ canvas.height=h*2
+ const ctx=canvas.getContext('2d')
+ ctx.fillStyle='#f1f2f4'
+ ctx.fillRect(0,0,1640,h*2)
+ ctx.drawImage(image,0,0,1640,h*2)
+ return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject()))
+}
+async function copyBoard(source){
+ try{
+  const cards=(source?[source]:[...tasks.children]).map(boardCard)
+  const text=cards.map(plainBoard).join('\n\n')
+  const formats={'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([cards.map(c=>c.outerHTML).join('<br>')],{type:'text/html'})}
+  if(window.ClipboardItem&&navigator.clipboard?.write){
+   try{
+    await navigator.clipboard.write([new ClipboardItem(source?{'image/png':boardImage(cards[0]),...formats}:formats)])
+   }catch{
+    await navigator.clipboard.write([new ClipboardItem(formats)])
+   }
+  }else if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(text)
+  else{
+   const field=document.createElement('textarea')
+   field.value=text
+   field.style.cssText='position:fixed;left:-10000px'
+   document.body.append(field)
+   field.select()
+   try{if(!document.execCommand('copy'))throw Error()}finally{field.remove()}
+  }
+  notifyCopy(source?'Задание скопировано':'Вариант скопирован')
+ }catch{notifyCopy('Не удалось скопировать. Разрешите доступ к буферу обмена в браузере.')}
+}
+copySet.disabled=!tasks.children.length
+copySet.onclick=()=>copyBoard()
+for(const article of tasks.children){
+ const button=document.createElement('button')
+ button.className='copyOne'
+ button.textContent='Скопировать задание'
+ button.onclick=()=>copyBoard(article)
+ article.querySelector('h3').after(button)
+}
 onbeforeprint=()=>document.querySelectorAll('.help').forEach(d=>{d.dataset.old=d.open;d.open=true})
 onafterprint=()=>document.querySelectorAll('.help').forEach(d=>d.open=d.dataset.old==='true')
 </script></html>
