@@ -62,7 +62,7 @@ f.onsubmit=e=>{
 <style>#solution{border-left:4px solid #639e93;overflow-wrap:anywhere}#result{font-size:clamp(22px,4vw,30px);margin:8px 0;font-weight:700}#why{white-space:pre-line}#sheet h1{font-size:26px}#tasks .ans,#tasks textarea,#tasks article h3{display:none}#tasks td{height:36px}#sheet a{color:#4438b3}html[data-theme=dark] #sheet a{color:#b4b8ef}#sheet small{line-height:1.55}#sheet .links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.key h4{margin:18px 0 8px}.key table{width:100%;margin-top:12px}.key .scale{min-width:0}.key th,.key td{padding:8px;border:1px solid #80879988}.key .scale td+td{text-align:left}.key .scale td:first-child{font-weight:bold}.key .heat{position:relative}.heat:before{content:'t°';position:absolute;top:-1em;font-size:.75em}.key .eq{font-variant-numeric:tabular-nums}.key .scroll{overflow:auto}.key ul{padding-left:18px}@media(max-width:540px){.key details div{padding:0 6px 12px}.key .scale{font-size:14px}.key td,.key th{padding:5px}}@media print{#sheet #solution details{display:block}.key tr{break-inside:avoid}}</style>
 <div id="sheet"><h1 id="label">Проверка задания</h1><small id="source"></small>
 <article id="solution"><small id="kind">Ответ</small><div id="result"></div><p id="why"></p><small id="credit"></small></article>
-<div class="links"><a id="prevId"></a><a id="original">Открыть без ответа</a><a id="nextId"></a></div>
+<div class="links"><a id="prevId"></a><a id="original">К теме</a><a id="nextId"></a></div>
 <div id="tasks"></div><footer>© 2027. ООО «Издательство «Национальное образование».<br>Копирование, распространение и использование в коммерческих целях без письменного разрешения правообладателя не допускается</footer></div>
 <script>
 const banks=[(()=>{const pick='Запишите номера выбранных ответов.',match=': к каждой позиции, обозначенной буквой, подберите соответствующую позицию, обозначенную цифрой.',calc='При проведении расчётов для всех элементов, кроме хлора, используйте значения относительных атомных масс, выраженные целыми числами (A<sub>r</sub>(Cl) = 35,5).'
@@ -105,7 +105,7 @@ const uid=i=>String(i+0).padStart(4,'0')
 function card(i,printMode=false){
 let [t,b,c='']=q[i],m=c.includes('|'),k=m?'АБВ':i===2?'XY':i===3?'   ':i>=16?' ':'  '
 let out=m?'<div class="pair"><div>'+list(b,true,true)+'</div><div>'+list(c,true)+'</div></div>Запишите в таблицу выбранные цифры под соответствующими буквами.':'<div class="'+([3,5,7,8].includes(i)?'line':'')+'">'+list(b)+'</div>'+c
-return '<article><h3>Задание '+i+' <a class="id" href="?task='+uid(i)+'">№ '+uid(i)+'</a> <a style="display:inline-block;font-size:14px;color:#4539bc" href="archive.html?type='+i+'">Все задания типа '+i+' →</a></h3>'+(i===18||i===19&&!printMode?context:'')+(i===19?'<p><b>При выполнении задания 19 используйте величину, которая определена в задании 18, с указанной в нём степенью точности.</b></p>':'')+t+'<p></p>'+out+(i<20?'<div class="ans">Ответ: '+[...k].map(x=>'<label>'+x+'<input aria-label="Ответ '+x+'" inputmode="'+(i>=18?'decimal':'numeric')+'" '+(i>=16?'class="wide"':'maxlength="'+(i===2?3:1)+'"')+'></label>').join(i===3?' → ':'')+({16:'.',18:' %.',19:' мг.'}[i]||'')+'</div>':printMode?'':'<textarea aria-label="Развёрнутый ответ"></textarea>')+(i===19?'<p>'+reminder+'</p>':'')+'</article>'}
+return '<article><h3>Задание '+i+' <a class="id" href="check.html?id='+uid(i)+'">№ '+uid(i)+'</a> <a style="display:inline-block;font-size:14px;color:#4539bc" href="archive.html?type='+i+'">Все задания типа '+i+' →</a></h3>'+(i===18||i===19&&!printMode?context:'')+(i===19?'<p><b>При выполнении задания 19 используйте величину, которая определена в задании 18, с указанной в нём степенью точности.</b></p>':'')+t+'<p></p>'+out+(i<20?'<div class="ans">Ответ: '+[...k].map(x=>'<label>'+x+'<input aria-label="Ответ '+x+'" inputmode="'+(i>=18?'decimal':'numeric')+'" '+(i>=16?'class="wide"':'maxlength="'+(i===2?3:1)+'"')+'></label>').join(i===3?' → ':'')+({16:'.',18:' %.',19:' мг.'}[i]||'')+'</div>':printMode?'':'<textarea aria-label="Развёрнутый ответ"></textarea>')+(i===19?'<p>'+reminder+'</p>':'')+'</article>'}
 function draw(el){let c=el.getContext('2d');c.translate(220,220);c.lineWidth=3
 function circle(x,y,r,f){c.beginPath();c.arc(x,y,r,0,Math.PI*2);f?c.fill():c.stroke()}
 circle(0,0,36);c.font='italic 32px Georgia';c.fillText('+Z',-21,10);[90,148,200].forEach((r,j)=>{circle(0,0,r);let count=[2,8,4][j];for(let z=0;z<count;z++){let u=z*2*Math.PI/count;circle(r*Math.sin(u),r*Math.cos(u),12,true)}})}
@@ -151,7 +151,7 @@ const uid=i=>String(i+23).padStart(4,'0')
 function card(i,printMode=false){
 let [t,b,c='']=q[i],m=c.includes('|'),k=m?'АБВ':i===2?'XY':i===3?'   ':i>=16?' ':'  '
 let out=m?'<div class="pair"><div>'+list(b,true,true)+'</div><div>'+list(c,true)+'</div></div>Запишите в таблицу выбранные цифры под соответствующими буквами.':'<div class="'+([3,5,7,8].includes(i)?'line':i===13||i===14?'cols':'')+'">'+list(b)+'</div>'+c
-return '<article><h3>Задание '+i+' <a class="id" href="?task='+uid(i)+'">№ '+uid(i)+'</a> <a style="display:inline-block;font-size:14px;color:#4539bc" href="archive.html?type='+i+'">Все задания типа '+i+' →</a></h3>'+(i===18||i===19&&!printMode?context:'')+(i===19?'<p><b>При выполнении задания 19 используйте величину, которая определена в задании 18, с указанной в нём степенью точности.</b></p>':'')+t+'<p></p>'+out+(i<20?'<div class="ans">Ответ: '+[...k].map(x=>'<label>'+x+'<input aria-label="Ответ '+x+'" inputmode="'+(i>=18?'decimal':'numeric')+'" '+(i>=16?'class="wide"':'maxlength="'+(i===2?3:1)+'"')+'></label>').join(i===3?' → ':'')+({16:'.',18:' %.',19:' мг.'}[i]||'')+'</div>':printMode?'':'<textarea aria-label="Развёрнутый ответ"></textarea>')+(i===19?'<p>'+reminder+'</p>':'')+'</article>'}
+return '<article><h3>Задание '+i+' <a class="id" href="check.html?id='+uid(i)+'">№ '+uid(i)+'</a> <a style="display:inline-block;font-size:14px;color:#4539bc" href="archive.html?type='+i+'">Все задания типа '+i+' →</a></h3>'+(i===18||i===19&&!printMode?context:'')+(i===19?'<p><b>При выполнении задания 19 используйте величину, которая определена в задании 18, с указанной в нём степенью точности.</b></p>':'')+t+'<p></p>'+out+(i<20?'<div class="ans">Ответ: '+[...k].map(x=>'<label>'+x+'<input aria-label="Ответ '+x+'" inputmode="'+(i>=18?'decimal':'numeric')+'" '+(i>=16?'class="wide"':'maxlength="'+(i===2?3:1)+'"')+'></label>').join(i===3?' → ':'')+({16:'.',18:' %.',19:' мг.'}[i]||'')+'</div>':printMode?'':'<textarea aria-label="Развёрнутый ответ"></textarea>')+(i===19?'<p>'+reminder+'</p>':'')+'</article>'}
 
 
 
@@ -210,7 +210,8 @@ if(!Number.isInteger(id)||id<1||id>51){get('sheet').innerHTML='<h1>Задани�
 const mini=id>46, num=mini?id-46:(id-1)%23+1,v=id>23?2:1,bank=banks[v-1]
 get('label').textContent=document.title='Задание № '+fmt(id)
 get('source').textContent=mini?'Мини-тренажёр · Вопрос '+num:'Вариант '+v+' · Тип '+num
-get('original').href=(mini?'index':'variant-'+v)+'.html?task='+fmt(id)
+get('original').href=mini?'./#training':'archive.html?type='+num
+if(mini)get('original').textContent='К тренажёру'
 for(const [el,n,txt] of [['prevId',id-1,'← № '+fmt(id-1)],['nextId',id+1,'№ '+fmt(id+1)+' →']]){
  if(n>0&&n<=51){get(el).href='?id='+fmt(n);get(el).textContent=txt}
 }
