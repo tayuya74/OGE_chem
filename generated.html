@@ -59,7 +59,7 @@ f.onsubmit=e=>{
  window.addEventListener('pageshow',()=>{try{const val=localStorage.getItem('oge-theme');if(val)apply(val)}catch{}})
 })()
 </script>
-<style>header nav{flex-wrap:wrap}#copySet+button{margin-left:0}.copyOne{font:15px Arial;padding:8px 12px;margin:4px 0}#copyNote{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#263449;color:#edf2fa;padding:12px 18px;border-radius:12px;z-index:1000;width:max-content;max-width:90vw}#copyNote:empty{display:none}@media print{.copyOne,#copyNote,#copySet{display:none!important}}</style><output id="copyNote" role="status"></output><header><nav><a href="./">← Изменить выбор</a><button id="copySet" disabled>Скопировать вариант</button><button onclick="print()">Печать</button></nav></header>
+<style>header nav{flex-wrap:wrap}#copySet+button{margin-left:0}.copyOne{font:15px Arial;padding:8px 12px;margin:4px 0}#copyNote{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#263449;color:#edf2fa;padding:12px 18px;border-radius:12px;z-index:1000;width:max-content;max-width:90vw}#copyNote:empty{display:none}@media print{.copyOne,#copyNote,#copySet{display:none!important}}</style><output id="copyNote" role="status"></output><header><nav><a href="./">← Изменить выбор</a><button id="copySet" disabled>Скопировать вариант</button><button class="copyOne" id="boardSet" disabled>Вариант картинкой</button><button class="copyOne" id="saveSet" disabled>Скачать PNG</button><button onclick="print()">Печать</button></nav></header>
 <div id="sheet"><h1>Мой вариант</h1><small id="state"></small><div class="jump"></div><div id="tasks"></div><footer>© 2027. ООО «Издательство «Национальное образование».<br>Копирование, распространение и использование в коммерческих целях без письменного разрешения правообладателя не допускается</footer></div>
 <script>
 const banks=[(()=>{const pick='Запишите номера выбранных ответов.',match=': к каждой позиции, обозначенной буквой, подберите соответствующую позицию, обозначенную цифрой.',calc='При проведении расчётов для всех элементов, кроме хлора, используйте значения относительных атомных масс, выраженные целыми числами (A<sub>r</sub>(Cl) = 35,5).'
@@ -261,7 +261,7 @@ function plainBoard(box){
  clone.querySelectorAll('center,div,p,h3,tr,br,strong,li').forEach(n=>n.after('\n'))
  return clone.textContent.replace(/\n{3,}/g,'\n\n').trim()
 }
-async function boardImage(box){
+async function boardImage(box,columns=1){
  const frame=document.createElement('div')
  frame.style.cssText='position:fixed;left:-10000px;top:0'
  document.body.append(frame)
@@ -269,28 +269,32 @@ async function boardImage(box){
  const page=box.cloneNode(true)
  page.style.cssText='box-sizing:border-box;width:820px;padding:24px;background:#f1f2f4;color:#192342;font:20px/1.55 Arial;overflow-wrap:anywhere'
  root.append(page)
- const diagram=page.querySelector('img')
- let bounds
- if(diagram){
+ const width=820*columns
+ page.style.width=width+'px'
+ root.querySelectorAll('h3').forEach(n=>n.style.margin='0 0 12px')
+ const figures=[...page.querySelectorAll('img')].map(diagram=>{
   const rect=diagram.getBoundingClientRect(),origin=page.getBoundingClientRect()
-  bounds=[rect.left-origin.left,rect.top-origin.top,rect.width,rect.height]
+  const bounds=[rect.left-origin.left,rect.top-origin.top,rect.width,rect.height]
   diagram.style.visibility='hidden'
- }
+  return {diagram,bounds}
+ })
  const h=page.offsetHeight+12
  frame.remove()
- if(diagram)await diagram.decode()
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="820" height="'+h+'"><foreignObject width="100%" height="100%">'+new XMLSerializer().serializeToString(page)+'</foreignObject></svg>'
+ await Promise.all(figures.map(f=>f.diagram.decode()))
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+h+'"><foreignObject width="100%" height="100%">'+new XMLSerializer().serializeToString(page)+'</foreignObject></svg>'
  const image=new Image()
  image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
  await image.decode()
  const canvas=document.createElement('canvas')
- canvas.width=1640
- canvas.height=h*2
+ const scale=Math.min(2,8192/h,8192/width,Math.sqrt(15000000/(width*h)))
+ canvas.width=Math.ceil(width*scale)
+ canvas.height=Math.ceil(h*scale)
  const ctx=canvas.getContext('2d')
+ ctx.scale(scale,scale)
  ctx.fillStyle='#f1f2f4'
- ctx.fillRect(0,0,1640,h*2)
- ctx.drawImage(image,0,0,1640,h*2)
- if(diagram)ctx.drawImage(diagram,...bounds.map(n=>n*2))
+ ctx.fillRect(0,0,width,h)
+ ctx.drawImage(image,0,0,width,h)
+ for(const {diagram,bounds} of figures)ctx.drawImage(diagram,...bounds)
  return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject()))
 }
 async function copyBoard(source){
@@ -318,14 +322,55 @@ async function copyBoard(source){
   notifyCopy(source?'Задание скопировано':'Вариант скопирован')
  }catch{notifyCopy('Не удалось скопировать. Разрешите доступ к буферу обмена в браузере.')}
 }
-copySet.disabled=!tasks.children.length
+function variantPNG(){
+ const box=document.createElement('div')
+ const columns=Math.ceil(tasks.children.length/7)
+ const grid=document.createElement('div')
+ grid.style.cssText='display:grid;gap:32px;grid-template-columns:repeat('+columns+',minmax(0,1fr))'
+ box.append(grid)
+ const perColumn=Math.ceil(tasks.children.length/columns)
+ let column
+ Array.from(tasks.children).forEach((a,i)=>{
+  if(i%perColumn===0){column=document.createElement('div');grid.append(column)}
+  const card=boardCard(a)
+  if(i%perColumn)card.style.cssText='margin-top:24px;padding-top:24px;border-top:2px solid #abb5c2'
+  column.append(card)
+ })
+ return boardImage(box,columns)
+}
+async function savePNG(article){
+ try{
+  const blob=await (article?boardImage(boardCard(article)):variantPNG())
+  const link=document.createElement('a')
+  link.download=article?'OGE-'+article.querySelector('.id').textContent.replace(/\D/g,'')+'.png':'OGE-variant.png'
+  link.href=URL.createObjectURL(blob)
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+ }catch{notifyCopy('Не удалось создать PNG. Попробуйте сохранить задания по одному.')}
+}
+const boardSet=document.getElementById('boardSet'),saveSet=document.getElementById('saveSet')
+boardSet.disabled=saveSet.disabled=copySet.disabled=!tasks.children.length
+boardSet.onclick=async()=>{
+ try{
+  await navigator.clipboard.write([new ClipboardItem({'image/png':variantPNG()})])
+  notifyCopy('Вариант скопирован одной картинкой')
+ }catch{notifyCopy('Копирование недоступно. Нажмите «Скачать PNG».')}
+}
+saveSet.onclick=()=>savePNG()
 copySet.onclick=()=>copyBoard()
 for(const article of tasks.children){
  const button=document.createElement('button')
  button.className='copyOne'
  button.textContent='Скопировать задание'
  button.onclick=()=>copyBoard(article)
- article.querySelector('h3').after(button)
+ const save=document.createElement('button')
+ save.className='copyOne'
+ save.textContent='Скачать PNG'
+ save.style.marginLeft='8px'
+ save.onclick=()=>savePNG(article)
+ article.querySelector('h3').after(button,save)
 }
 onbeforeprint=()=>document.querySelectorAll('.help').forEach(d=>{d.dataset.old=d.open;d.open=true})
 onafterprint=()=>document.querySelectorAll('.help').forEach(d=>d.open=d.dataset.old==='true')
