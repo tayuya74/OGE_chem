@@ -330,15 +330,15 @@ async function copyBoard(source){
   notifyCopy(source?'Задание скопировано':'Вариант скопирован')
  }catch{notifyCopy('Не удалось скопировать. Разрешите доступ к буферу обмена в браузере.')}
 }
-function variantPNG(cards=Array.from(tasks.children)){
+function variantPNG(){
  const box=document.createElement('div')
- const columns=Math.ceil(cards.length/7)
+ const columns=Math.ceil(tasks.children.length/7)
  const grid=document.createElement('div')
  grid.style.cssText='display:grid;gap:32px;grid-template-columns:repeat('+columns+',minmax(0,1fr))'
  box.append(grid)
- const perColumn=Math.ceil(cards.length/columns)
+ const perColumn=Math.ceil(tasks.children.length/columns)
  let column
- cards.forEach((a,i)=>{
+ Array.from(tasks.children).forEach((a,i)=>{
   if(i%perColumn===0){column=document.createElement('div');grid.append(column)}
   const card=boardCard(a)
   if(i%perColumn)card.style.cssText='margin-top:24px;padding-top:24px;border-top:2px solid #abb5c2'
@@ -346,64 +346,17 @@ function variantPNG(cards=Array.from(tasks.children)){
  })
  return boardImage(box,columns)
 }
-async function savePNG(article,part){
+async function savePNG(article){
  try{
-  const blob=await (article?boardImage(boardCard(article)):variantPNG(part?.cards))
+  const blob=await (article?boardImage(boardCard(article)):variantPNG())
   const link=document.createElement('a')
-  link.download=article?'OGE-'+article.querySelector('.id').textContent.replace(/\D/g,'')+'.png':part?'OGE-'+part.range+'.png':'OGE-variant.png'
+  link.download=article?'OGE-'+article.querySelector('.id').textContent.replace(/\D/g,'')+'.png':'OGE-variant.png'
   link.href=URL.createObjectURL(blob)
   document.body.append(link)
   link.click()
   link.remove()
   setTimeout(()=>URL.revokeObjectURL(link.href),60000)
  }catch{notifyCopy('Не удалось создать PNG. Попробуйте сохранить задания по одному.')}
-}
-const holstPanel=document.getElementById('holstTools')
-if(tasks.children.length>3){
- const picker=document.createElement('div')
- picker.style.cssText='width:100%;border-bottom:1px solid #8277db;padding-bottom:12px'
- picker.innerHTML='<label>Заданий на картинке <select style="font:inherit;padding:5px"><option>1</option><option>2</option><option selected>3</option></select></label><p>Нажми на номера, вставь картинку на доску (Ctrl+V), затем выбери следующую группу.</p><div style="display:flex;flex-wrap:wrap;gap:8px"></div><div role="status" style="margin-top:8px"></div>'
- holstPanel.insertBefore(picker,document.getElementById('boardSet'))
- const [size,groups,status]=picker.querySelectorAll('select,div')
- const cards=Array.from(tasks.children)
- function drawParts(){
-  groups.replaceChildren()
-  status.textContent=''
-  const count=Number(size.value)
-  for(let i=0;i<cards.length;i+=count){
-   const end=Math.min(i+count,cards.length)
-   const range=count===1||end===i+1?String(i+1):(i+1)+'–'+end
-   const part={range,cards:cards.slice(i,end)}
-   const row=document.createElement('div')
-   row.style.cssText='display:flex;gap:3px;flex:auto'
-   const copy=document.createElement('button'),download=document.createElement('button')
-   copy.textContent=range
-   copy.style.flex='1'
-   copy.title='Скопировать задания '+range
-   download.textContent='↓ PNG'
-   download.title='Скачать задания '+range
-   for(const b of [copy,download]){
-    b.setAttribute('aria-label',b.title)
-    b.style.width='auto'
-    row.append(b)
-   }
-   download.onclick=()=>savePNG(null,part)
-   copy.onclick=async()=>{
-    copy.disabled=true
-    try{
-     await navigator.clipboard.write([new ClipboardItem({'image/png':variantPNG(part.cards)})])
-     copy.textContent='✓ '+range
-     status.textContent='Скопировано в буфер — № '+range+'. Вставь на доску.'
-    }catch{status.textContent='Не удалось скопировать. Нажми ↓ PNG рядом с номером.'}
-    finally{copy.disabled=false}
-   }
-   groups.append(row)
-  }
- }
- size.onchange=drawParts
- drawParts()
- document.getElementById('boardSet').textContent='Весь вариант картинкой'
- document.getElementById('saveSet').textContent='Скачать весь вариант PNG'
 }
 const boardSet=document.getElementById('boardSet'),saveSet=document.getElementById('saveSet')
 boardSet.disabled=saveSet.disabled=copySet.disabled=!tasks.children.length
