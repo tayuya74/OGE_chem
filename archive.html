@@ -73,7 +73,7 @@ function detail(){
  select.value=type;select.onchange=()=>location.href='?type='+select.value
  count.replaceChildren(select)
  group(type).forEach(([p,j,t,l,id,v])=>{
- const link=p+'?task='+id
+ const link='check.html?id='+id
  const title=document.createElement('h2')
  title.innerHTML=v+' · <a href="'+link+'">№ '+id+' ↗</a>'
  const frame=document.createElement('iframe')
@@ -88,7 +88,7 @@ function detail(){
  new ResizeObserver(size).observe(d.body);size()
  if(!document.querySelector('footer'))main.after(d.querySelector('footer').cloneNode(true))
  }
- frame.src=link;main.append(title,frame)
+ frame.src=p+'?q='+j;main.append(title,frame)
  })
 }
 function render(){
@@ -104,7 +104,7 @@ function render(){
  }
  const hits=rows.filter(([p,j,t,l,id,v])=>(!src.value||v===src.value)&&(/^\d+$/.test(s)?+id===+s:norm(l+' '+t).includes(s)))
  document.querySelector('#count').textContent=hits.length?'Найдено '+hits.length+' из '+rows.length:'Ничего не найдено. Попробуйте другое слово или сбросьте фильтры.'
- document.querySelector('main').innerHTML=hits.map(([p,j,t,l,id,v])=>'<a href="'+p+'?task='+id+'"><b>№ '+id+'</b><div><small>'+v+' · Задание '+j+'</small>'+t.slice(0,125)+(t.length>125?'…':'')+'</div></a>').join('')
+ document.querySelector('main').innerHTML=hits.map(([p,j,t,l,id,v])=>'<a href="'+'check.html?id='+id+'"><b>№ '+id+'</b><div><small>'+v+' · Задание '+j+'</small>'+t.slice(0,125)+(t.length>125?'…':'')+'</div></a>').join('')
 
 }
 if(Number.isInteger(type)&&type>=1&&type<=23)detail();else{form.oninput=render;form.onsubmit=e=>{e.preventDefault();render()};form.onreset=()=>setTimeout(render,0);render()}
