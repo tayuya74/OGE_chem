@@ -13,11 +13,11 @@ button:enabled:hover{border-color:#5146d9;background:#f3f2ff}button:disabled{cur
 #next{background:#5146d9;color:white;text-align:center;font-weight:650}#next:hover{background:#3629bb}p{margin:18px 0}footer{text-align:center;margin-top:18px}
 @media(max-width:480px){svg{display:none}header small{font-size:12px}}
 </style>
-<header>Химия • ОГЭ <small>9 класс</small></header>
+<header>Химия • ОГЭ <a style="color:#4539bc;font-size:16px" href="archive.html">Архив заданий →</a></header>
 <section><div><b>МИНИ-ТРЕНАЖЁР</b><h1>Проверь себя</h1>5 вопросов с разбором ответов</div>
 <svg viewBox="0 0 180 150" aria-hidden="true"><g fill="none" stroke="#afaaff" stroke-width="2" transform="translate(90 75)"><ellipse rx="87" ry="31"/><ellipse rx="87" ry="31" transform="rotate(58)"/><ellipse rx="87" ry="31" transform="rotate(-58)"/></g><circle cx="90" cy="75" r="17" fill="#87f3cf"/><circle cx="20" cy="57" r="7" fill="#ffc676"/><circle cx="134" cy="148" r="9" fill="#87f3cf"/><circle cx="130" cy="8" r="7" fill="#fff"/></svg></section>
 <a href="variant-1.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 1 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a>
-<a href="variant-2.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 2 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a><main><small id="topic"></small><progress max="5" value="0" id="bar" aria-label="Вопросов пройдено"></progress><h2 tabindex="-1" id="title"></h2><div id="options"></div><p role="status" id="note"></p><button hidden id="next">Дальше →</button></main>
+<a href="variant-2.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 2 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a><main><a id="qid" style="float:right;color:#473bba;font-weight:700"></a><small id="topic"></small><progress max="5" value="0" id="bar" aria-label="Вопросов пройдено"></progress><h2 tabindex="-1" id="title"></h2><div id="options"></div><p role="status" id="note"></p><button hidden id="next">Дальше →</button></main>
 <footer><small>Авторские задания для подготовки к ОГЭ</small></footer>
 <script>
 const quiz=[
@@ -30,7 +30,11 @@ const quiz=[
 const el=id=>document.getElementById(id);
 const next=el('next'), box=el('options'), note=el('note'), heading=el('title');
 let i=0,score=0;
+const idx=Number(new URLSearchParams(location.search).get('task'))-47
+const solo=Number.isInteger(idx)&&idx>=0&&idx<5
+if(solo){i=idx;document.querySelectorAll('body > a,section,progress').forEach(x=>x.hidden=true);document.querySelectorAll('body > a,section,progress').forEach(x=>x.style.display='none');document.title='Задание № 00'+(47+i)+' · Химия';el('qid').textContent='№ 00'+(47+i)}
 function render(){
+ el('qid').hidden=i===5;el('qid').href='?task=00'+(47+i);el('qid').textContent='№ 00'+(47+i)
  box.replaceChildren();note.textContent='';el('bar').value=i;
  if(i===quiz.length){
  el('topic').textContent='Тренировка завершена';heading.textContent='Верных ответов — '+score+' из 5';
@@ -38,7 +42,7 @@ function render(){
  const [topic,q,answers,key,why]=quiz[i];
  el('topic').textContent=(i+1)+' из 5 · '+topic;heading.textContent=q;
  next.hidden=true;next.textContent=i===4?'Узнать результат':'Дальше →';
- answers.forEach((v,j)=>{
+ if(solo)next.textContent="Пройти мини-тренажёр";answers.forEach((v,j)=>{
  const b=document.createElement('button');b.textContent=v;box.append(b);
  b.onclick=()=>{
  for(const item of box.children)item.disabled=true;
@@ -48,6 +52,6 @@ function render(){
  el('bar').value=i+1;next.hidden=false;next.focus()
  }})
 }
-next.onclick=()=>{if(++i>quiz.length){i=0;score=0}render();heading.focus()};
+next.onclick=()=>{if(solo){location.href="./";return}if(++i>quiz.length){i=0;score=0}render();heading.focus()};
 render()
 </script></html>
