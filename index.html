@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Химия • ОГЭ — мини-тренажёр</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 18px 48px;max-width:820px;background:#f4f6fb;color:#192342;font:17px/1.5 system-ui,sans-serif}
+header,section{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-weight:750;margin-bottom:24px}small{color:#53617c;font-weight:500}
+section{background:#242269;color:white;border-radius:26px;padding:clamp(20px,5vw,40px);position:relative;overflow:hidden}
+h1{font-size:clamp(29px,5vw,44px);line-height:1.1;margin:10px 0}section b{color:#83f1d0;letter-spacing:2px;font-size:12px}svg{width:24%;flex-shrink:0}
+main{background:white;border:1px solid #dfe4ef;padding:clamp(18px,4vw,36px);border-radius:24px;margin-top:18px}
+progress{display:block;width:100%;height:9px;accent-color:#5146d9;margin-top:12px}h2{font-size:clamp(21px,4vw,27px);line-height:1.3}
+button{font:inherit;text-align:left;background:white;color:inherit;width:100%;border:1px solid #d7ddea;border-radius:14px;padding:14px 18px;cursor:pointer;margin:5px 0}
+button:enabled:hover{border-color:#5146d9;background:#f3f2ff}button:disabled{cursor:default;opacity:1}.yes{background:#dcfaef;border-color:#24a580}.no{background:#ffefeb;border-color:#df705e}
+#next{background:#5146d9;color:white;text-align:center;font-weight:650}#next:hover{background:#3629bb}p{margin:18px 0}footer{text-align:center;margin-top:18px}
+@media(max-width:480px){svg{display:none}header small{font-size:12px}}
+</style>
+<header>Химия • ОГЭ <small>9 класс</small></header>
+<section><div><b>МИНИ-ТРЕНАЖЁР</b><h1>Проверь себя</h1>5 вопросов с разбором ответов</div>
+<svg viewBox="0 0 180 150" aria-hidden="true"><g fill="none" stroke="#afaaff" stroke-width="2" transform="translate(90 75)"><ellipse rx="87" ry="31"/><ellipse rx="87" ry="31" transform="rotate(58)"/><ellipse rx="87" ry="31" transform="rotate(-58)"/></g><circle cx="90" cy="75" r="17" fill="#87f3cf"/><circle cx="20" cy="57" r="7" fill="#ffc676"/><circle cx="134" cy="148" r="9" fill="#87f3cf"/><circle cx="130" cy="8" r="7" fill="#fff"/></svg></section>
+<main><small id="topic"></small><progress max="5" value="0" id="bar" aria-label="Вопросов пройдено"></progress><h2 tabindex="-1" id="title"></h2><div id="options"></div><p role="status" id="note"></p><button hidden id="next">Дальше →</button></main>
+<footer><small>Авторские задания для подготовки к ОГЭ</small></footer>
+<script>
+const quiz=[
+['Строение атома','Сколько электронов в нейтральном атоме магния (Mg), если его порядковый номер равен 12?',['6','12','24'],1,'Порядковый номер равен числу протонов. В нейтральном атоме столько же электронов — 12.'],
+['Классы веществ','Какое вещество относится к кислотам?',['NaOH','CaO','H₂SO₄'],2,'H₂SO₄ — серная кислота. NaOH — основание, а CaO — оксид.'],
+['Химическая связь','Какой тип связи в молекуле O₂?',['Ковалентная неполярная','Ковалентная полярная','Ионная'],0,'Два одинаковых атома кислорода одинаково притягивают общие электронные пары.'],
+['Уравнения реакций','Какой коэффициент нужно поставить перед O₂ в уравнении 4Al + …O₂ → 2Al₂O₃?',['2','3','6'],1,'Справа 2 × 3 = 6 атомов кислорода. Слева нужно 6 ÷ 2 = 3 молекулы O₂.'],
+['Растворы','В 90 г воды растворили 10 г соли. Чему равна массовая доля соли в растворе?',['9 %','11,1 %','10 %'],2,'Масса раствора равна 90 + 10 = 100 г. Делим массу соли на массу раствора и умножаем на 100 %. Получаем 10 %.']
+];
+const el=id=>document.getElementById(id);
+const next=el('next'), box=el('options'), note=el('note'), heading=el('title');
+let i=0,score=0;
+function render(){
+ box.replaceChildren();note.textContent='';el('bar').value=i;
+ if(i===quiz.length){
+ el('topic').textContent='Тренировка завершена';heading.textContent='Верных ответов — '+score+' из 5';
+ next.textContent='Пройти ещё раз';next.hidden=false;return}
+ const [topic,q,answers,key,why]=quiz[i];
+ el('topic').textContent=(i+1)+' из 5 · '+topic;heading.textContent=q;
+ next.hidden=true;next.textContent=i===4?'Узнать результат':'Дальше →';
+ answers.forEach((v,j)=>{
+ const b=document.createElement('button');b.textContent=v;box.append(b);
+ b.onclick=()=>{
+ for(const item of box.children)item.disabled=true;
+ if(j===key)score++;else b.className='no';
+ box.children[key].className='yes';
+ note.textContent=(j===key?'Верно! ':'Правильный ответ — '+answers[key]+'. ')+why;
+ el('bar').value=i+1;next.hidden=false;next.focus()
+ }})
+}
+next.onclick=()=>{if(++i>quiz.length){i=0;score=0}render();heading.focus()};
+render()
+</script></html>
