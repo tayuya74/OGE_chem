@@ -12,12 +12,37 @@ button{font:inherit;text-align:left;background:white;color:inherit;width:100%;bo
 button:enabled:hover{border-color:#5146d9;background:#f3f2ff}button:disabled{cursor:default;opacity:1}.yes{background:#dcfaef;border-color:#24a580}.no{background:#ffefeb;border-color:#df705e}
 #next{background:#5146d9;color:white;text-align:center;font-weight:650}#next:hover{background:#3629bb}p{margin:18px 0}footer{text-align:center;margin-top:18px}
 @media(max-width:480px){svg{display:none}header small{font-size:12px}}
-</style>
+#themes h1{font-size:clamp(26px,5vw,36px)}.shortcuts{display:flex;gap:18px;font-size:15px;margin:14px 0 18px}.shortcuts a{color:#4539bc}ol{list-style:none;padding:0;background:white;border:1px solid #dfe4ef;border-radius:20px;overflow:hidden}li+li{border-top:1px solid #e8ebf3}li a{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:14px;padding:12px 18px;color:inherit;text-decoration:none;font-weight:550;line-height:1.35}li a:hover,li a:focus-visible{background:#eeedff}li b{background:#eeedff;color:#4539bc;text-align:center;border-radius:10px;line-height:36px}li span:last-child{color:#5146d9}#training,#variants{scroll-margin-top:16px}@media(max-width:480px){li a{font-size:15px;padding:10px 12px;gap:10px}header{font-size:15px}}</style>
 <header>Химия • ОГЭ <a style="color:#4539bc;font-size:16px" href="archive.html">Архив заданий →</a></header>
-<section><div><b>МИНИ-ТРЕНАЖЁР</b><h1>Проверь себя</h1>5 вопросов с разбором ответов</div>
-<svg viewBox="0 0 180 150" aria-hidden="true"><g fill="none" stroke="#afaaff" stroke-width="2" transform="translate(90 75)"><ellipse rx="87" ry="31"/><ellipse rx="87" ry="31" transform="rotate(58)"/><ellipse rx="87" ry="31" transform="rotate(-58)"/></g><circle cx="90" cy="75" r="17" fill="#87f3cf"/><circle cx="20" cy="57" r="7" fill="#ffc676"/><circle cx="134" cy="148" r="9" fill="#87f3cf"/><circle cx="130" cy="8" r="7" fill="#fff"/></svg></section>
-<a href="variant-1.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 1 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a>
-<a href="variant-2.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 2 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a><main><a id="qid" style="float:right;color:#473bba;font-weight:700"></a><small id="topic"></small><progress max="5" value="0" id="bar" aria-label="Вопросов пройдено"></progress><h2 tabindex="-1" id="title"></h2><div id="options"></div><p role="status" id="note"></p><button hidden id="next">Дальше →</button></main>
+<nav id="themes" aria-label="Задания по темам"><h1>Задания по темам</h1>
+<div class="shortcuts"><a href="#variants">Варианты ↓</a><a href="#training">Мини-тренажёр ↓</a></div>
+<ol><li><a href="archive.html?type=1"><b>1</b><span>Химический элемент и простое вещество</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=2"><b>2</b><span>Строение атома и периодическая система</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=3"><b>3</b><span>Периодические закономерности</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=4"><b>4</b><span>Степени окисления</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=5"><b>5</b><span>Химическая связь</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=6"><b>6</b><span>Сравнение свойств элементов</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=7"><b>7</b><span>Классы неорганических веществ</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=8"><b>8</b><span>Химические свойства веществ</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=9"><b>9</b><span>Продукты химических реакций</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=10"><b>10</b><span>Подбор реагентов</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=11"><b>11</b><span>Типы химических реакций</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=12"><b>12</b><span>Признаки химических реакций</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=13"><b>13</b><span>Электролитическая диссоциация</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=14"><b>14</b><span>Сокращённые ионные уравнения</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=15"><b>15</b><span>Окисление и восстановление</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=16"><b>16</b><span>Чистые вещества, смеси и безопасность</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=17"><b>17</b><span>Распознавание веществ</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=18"><b>18</b><span>Массовая доля элемента</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=19"><b>19</b><span>Расчёты по массовой доле</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=20"><b>20</b><span>Электронный баланс</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=21"><b>21</b><span>Цепочки превращений</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=22"><b>22</b><span>Расчёты по уравнениям реакций</span><span aria-hidden="true">→</span></a></li>
+<li><a href="archive.html?type=23"><b>23</b><span>Практическое задание</span><span aria-hidden="true">→</span></a></li></ol></nav>
+
+<a id="variants" href="variant-1.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 1 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a>
+<a href="variant-2.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 2 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a><section id="training" style="margin-top:24px"><div><b>МИНИ-ТРЕНАЖЁР</b><h2 style="margin:8px 0">Проверь себя</h2>5 вопросов с разбором ответов</div>
+<svg viewBox="0 0 180 150" aria-hidden="true"><g fill="none" stroke="#afaaff" stroke-width="2" transform="translate(90 75)"><ellipse rx="87" ry="31"/><ellipse rx="87" ry="31" transform="rotate(58)"/><ellipse rx="87" ry="31" transform="rotate(-58)"/></g><circle cx="90" cy="75" r="17" fill="#87f3cf"/><circle cx="20" cy="57" r="7" fill="#ffc676"/><circle cx="134" cy="148" r="9" fill="#87f3cf"/><circle cx="130" cy="8" r="7" fill="#fff"/></svg></section><main><a id="qid" style="float:right;color:#473bba;font-weight:700"></a><small id="topic"></small><progress max="5" value="0" id="bar" aria-label="Вопросов пройдено"></progress><h2 tabindex="-1" id="title"></h2><div id="options"></div><p role="status" id="note"></p><button hidden id="next">Дальше →</button></main>
 <footer><small>Авторские задания для подготовки к ОГЭ</small></footer>
 <script>
 const quiz=[
@@ -32,7 +57,7 @@ const next=el('next'), box=el('options'), note=el('note'), heading=el('title');
 let i=0,score=0;
 const idx=Number(new URLSearchParams(location.search).get('task'))-47
 const solo=Number.isInteger(idx)&&idx>=0&&idx<5
-if(solo){i=idx;document.querySelectorAll('body > a,section,progress').forEach(x=>x.hidden=true);document.querySelectorAll('body > a,section,progress').forEach(x=>x.style.display='none');document.title='Задание № 00'+(47+i)+' · Химия';el('qid').textContent='№ 00'+(47+i)}
+if(solo){i=idx;document.querySelectorAll('body > a,section,progress,#themes').forEach(x=>x.hidden=true);document.querySelectorAll('body > a,section,progress').forEach(x=>x.style.display='none');document.title='Задание № 00'+(47+i)+' · Химия';el('qid').textContent='№ 00'+(47+i)}
 function render(){
  el('qid').hidden=i===5;el('qid').href='?task=00'+(47+i);el('qid').textContent='№ 00'+(47+i)
  box.replaceChildren();note.textContent='';el('bar').value=i;
