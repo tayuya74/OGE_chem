@@ -36,7 +36,7 @@ field.onkeydown=e=>{if(e.key==='Escape'){msg.textContent='';field.blur()}}
 f.onsubmit=e=>{
  e.preventDefault()
  const value=field.value.trim().replace(/^№\s*/,'')
- if(!/^\d{1,4}$/.test(value)||+value<1||(+value>51&&+value<466||+value>695)){msg.textContent='Введите номер из архива от 1 до 51 или от 466 до 695';field.focus();return}
+ if(!/^\d{1,4}$/.test(value)||+value<1||+value>695){msg.textContent='Введите номер из архива от 1 до 695';field.focus();return}
  location.href='check.html?id='+String(+value).padStart(4,'0')
 }
 })()
@@ -208,13 +208,14 @@ get('credit').textContent=v===2?'Вариант 2 · с. 225 · Критерии
 get('credit').insertAdjacentHTML('beforebegin','<div class="key"><h4>Элементы ответа</h4>'+solution+'<details open><summary>Критерии оценивания</summary><div>Допускаются иные формулировки ответа, не искажающие его смысла.'+criteria+'</div></details></div>')
 }
 function display(id){
-if(!Number.isInteger(id)||id<1||id>51&&!ogeCollection.byId(id)){get('sheet').innerHTML='<h1>Задание не найдено</h1>Введите в шапке номер от 1 до 51 или от 466 до 695.';return}
+if(!Number.isInteger(id)||id<1||id>51&&!ogeCollection.byId(id)){get('sheet').innerHTML='<h1>Задание не найдено</h1>Введите в шапке номер от 1 до 695.';return}
 const extra=ogeCollection.byId(id),mini=id>46&&!extra,num=extra?.type??(mini?id-46:(id-1)%23+1),v=extra?.v??(id>23?2:1),bank=extra?ogeCollection.bank(v):banks[v-1]
 get('label').textContent=document.title='Задание № '+fmt(id)
 get('source').textContent=mini?'Мини-тренажёр · Вопрос '+num:'Вариант '+v+' · Тип '+num
 get('original').href=mini?'./#training':'archive.html?type='+num
 if(mini)get('original').textContent='К тренажёру'
-for(const [el,n,txt] of [['prevId',(id===466?51:id-1),'← № '+fmt((id===466?51:id-1))],['nextId',(id===51?466:id+1),'№ '+fmt((id===51?466:id+1))+' →']]){
+const step=d=>{let i=id+d;while(i>51&&i<=695&&!ogeCollection.byId(i))i+=d;return i}
+for(const [el,n,txt] of [['prevId',step(-1),'← № '+fmt(step(-1))],['nextId',step(1),'№ '+fmt(step(1))+' →']]){
  if(n>0&&n<=695){get(el).href='?id='+fmt(n);get(el).textContent=txt}
 }
 let answer

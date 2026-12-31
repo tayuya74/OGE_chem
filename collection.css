@@ -3,8 +3,9 @@
 .collection .cols,.collection .three{columns:2}
 .collection .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .collection .eq{text-align:center;font-size:1.12em;margin:1em auto}
-.collection svg{display:block;max-width:100%;margin:auto;fill:currentColor}
-.collection svg [stroke="black"]{stroke:currentColor}
+.collection svg{display:block;max-width:100%!important;margin:1em auto;background:white;color:black;border-radius:8px;padding:6px;box-sizing:border-box}
+.collection svg:not([width]){width:490px}
+.collection center{font-size:1.13em}
 .collection .lab{width:100%;min-width:0}
 .collection .lab td{height:2em}
 .collection .over{display:inline-block;position:relative;width:2em;margin-top:.7em}

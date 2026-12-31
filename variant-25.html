@@ -6,7 +6,7 @@ root.dataset.theme=mode
 })()
 </script><style>@media screen{html[data-theme=dark],html[data-theme=dark] body{background:#14171d;color:#cdd1d9;color-scheme:dark}}</style><script>
 (()=>{const id=Number(new URLSearchParams(location.search).get('task'))
-if(Number.isInteger(id)&&id>=1&&(id<=51||id>=466&&id<=695))location.replace('check.html?id='+String(id).padStart(4,'0'))})()
+if(Number.isInteger(id)&&id>=1&&id<=695)location.replace('check.html?id='+String(id).padStart(4,'0'))})()
 </script><title>Химия · ОГЭ — Вариант 25</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#192342;font:16px Arial,sans-serif}header,article,aside{background:white;border:1px solid #e1e5ef}nav,main,.top,.bar,.ans,.pair,.line{display:flex;align-items:center;gap:12px}nav,main{max-width:1160px;margin:auto;padding:16px 24px}nav{font-size:21px;font-weight:bold}nav b{background:#5246cf;color:white;border-radius:12px;font:30px Arial;width:44px;text-align:center;padding:5px}nav span{color:#655bcf}button,summary{cursor:pointer}button,input,textarea{font:inherit;color:inherit;border:1px solid #d9deeb;background:white;padding:11px 16px;border-radius:10px}button:hover,summary:hover{background:#efedff}nav button{margin-left:auto;font-size:15px}main{align-items:flex-start;gap:26px;padding-top:36px}aside,article{border-radius:20px;padding:24px}aside{width:292px;position:sticky;top:15px}section{flex:1;min-width:0}h1{font-size:34px;margin:0}h3{margin:0}small,footer{font-size:14px;color:#606b83}progress{width:100%;accent-color:#5146ce;height:10px;margin:12px 0}#nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#nums button{padding:10px 0}#nums small{grid-column:1/-1;margin:13px 0 3px}.done{background:#dcf6ed;color:#106950}.active,#next{background:#5546d7;color:white;border-color:#5546d7}.top,.bar{justify-content:space-between}details{margin:20px 0;background:#eaeafa;border-radius:12px;line-height:1.55}summary{padding:14px 18px;color:#4438b3;font-weight:bold}details div{padding:0 20px 20px}article{padding:30px;font-size:17px;line-height:1.55}article h3{color:#5244cb;margin-bottom:18px;font-size:18px}.item{margin:9px 0;display:flex;gap:12px}.item span{color:#6457cc;font-weight:bold}.pair{align-items:start;gap:24px}.pair>div{flex:1}strong{font-size:14px}.line{flex-wrap:wrap;justify-content:space-between}.ans{border-top:1px solid #e1e5ef;padding-top:20px;margin-top:22px;gap:8px;flex-wrap:wrap}label{text-align:center}input{width:50px;text-align:center;padding:10px 3px;display:block}.wide{width:140px}textarea{width:100%;min-height:110px}center{margin:20px 0;font:22px Georgia}canvas{display:block;width:210px;margin:auto}.bar,footer{margin-top:20px}footer{line-height:1.5}.scroll{overflow:auto}table{border-collapse:collapse;min-width:560px;font-size:15px;margin-bottom:16px}td{border:1px solid #acb3c5;text-align:center;padding:5px}td textarea{min-height:50px}caption{font-weight:bold;padding:10px}button:disabled{opacity:.45;cursor:default}#paper{display:none}
@@ -36,7 +36,7 @@ field.onkeydown=e=>{if(e.key==='Escape'){msg.textContent='';field.blur()}}
 f.onsubmit=e=>{
  e.preventDefault()
  const value=field.value.trim().replace(/^№\s*/,'')
- if(!/^\d{1,4}$/.test(value)||+value<1||(+value>51&&+value<466||+value>695)){msg.textContent='Введите номер из архива от 1 до 51 или от 466 до 695';field.focus();return}
+ if(!/^\d{1,4}$/.test(value)||+value<1||+value>695){msg.textContent='Введите номер из архива от 1 до 695';field.focus();return}
  location.href='check.html?id='+String(+value).padStart(4,'0')
 }
 })()

@@ -36,7 +36,7 @@ field.onkeydown=e=>{if(e.key==='Escape'){msg.textContent='';field.blur()}}
 f.onsubmit=e=>{
  e.preventDefault()
  const value=field.value.trim().replace(/^№\s*/,'')
- if(!/^\d{1,4}$/.test(value)||+value<1||(+value>51&&+value<466||+value>695)){msg.textContent='Введите номер из архива от 1 до 51 или от 466 до 695';field.focus();return}
+ if(!/^\d{1,4}$/.test(value)||+value<1||+value>695){msg.textContent='Введите номер из архива от 1 до 695';field.focus();return}
  location.href='check.html?id='+String(+value).padStart(4,'0')
 }
 })()
