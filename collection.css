@@ -1,0 +1,15 @@
+.collection{overflow-wrap:anywhere;line-height:1.55}
+.collection .list>div{margin:.45em 0;break-inside:avoid}
+.collection .cols,.collection .three{columns:2}
+.collection .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.collection .eq{text-align:center;font-size:1.12em;margin:1em auto}
+.collection svg{display:block;max-width:100%;margin:auto;fill:currentColor}
+.collection svg [stroke="black"]{stroke:currentColor}
+.collection .lab{width:100%;min-width:0}
+.collection .lab td{height:2em}
+.collection .over{display:inline-block;position:relative;width:2em;margin-top:.7em}
+.collection .over small{position:absolute;bottom:67%;left:0;width:100%;font-size:.65em}
+.collection .heat{position:relative}
+.collection .heat:before{content:"t°";font-style:italic;position:absolute;top:-.65em;font-size:.7em;left:15%}
+@media(max-width:680px){.collection .pair{display:block}.collection .cols,.collection .three{columns:1}.collection .lab{font-size:12px}.collection .lab td{padding:3px}}
+@media print{.collection .lab,.collection svg{break-inside:avoid}}

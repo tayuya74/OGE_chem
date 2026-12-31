@@ -8,7 +8,7 @@ root.dataset.theme=mode
 })()
 </script><style>@media screen{html[data-theme=dark],html[data-theme=dark] body{background:#14171d;color:#cdd1d9;color-scheme:dark}}</style><script>
 (()=>{const id=Number(new URLSearchParams(location.search).get('task'))
-if(Number.isInteger(id)&&id>=1&&id<=51)location.replace('check.html?id='+String(id).padStart(4,'0'))})()
+if(Number.isInteger(id)&&id>=1&&(id<=51||id>=466&&id<=695))location.replace('check.html?id='+String(id).padStart(4,'0'))})()
 </script><title>Химия • ОГЭ — мини-тренажёр</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:24px 18px 48px;max-width:820px;background:#f4f6fb;color:#192342;font:17px/1.5 system-ui,sans-serif}
@@ -45,7 +45,7 @@ field.onkeydown=e=>{if(e.key==='Escape'){msg.textContent='';field.blur()}}
 f.onsubmit=e=>{
  e.preventDefault()
  const value=field.value.trim().replace(/^№\s*/,'')
- if(!/^\d{1,4}$/.test(value)||+value<1||+value>51){msg.textContent='Введите номер из архива от 1 до 51';field.focus();return}
+ if(!/^\d{1,4}$/.test(value)||+value<1||(+value>51&&+value<466||+value>695)){msg.textContent='Введите номер из архива от 1 до 51 или от 466 до 695';field.focus();return}
  location.href='check.html?id='+String(+value).padStart(4,'0')
 }
 })()
@@ -71,7 +71,7 @@ f.onsubmit=e=>{
 
 <nav id="themes" aria-label="Задания по темам"><h1>Задания по темам</h1>
 <div class="shortcuts"><a href="#variants">Варианты ↓</a><a href="#training">Мини-тренажёр ↓</a></div>
-<p>Слева выберите количество заданий каждого типа. Сейчас доступно по два. Генератор выбирает их случайно, без повторов.</p>
+<p>В архиве по 12 заданий каждого типа. Выберите до двух заданий каждого типа, и генератор случайно подберёт их без повторов.</p>
 <div class="build"><strong aria-live="polite" id="total"></strong><button id="each">По одному</button><button id="clearAll">Сбросить</button><button id="make" disabled>Сгенерировать вариант</button></div><ol><li><select aria-label="Количество заданий типа 1"><option>0</option><option>1</option><option>2</option></select><a href="archive.html?type=1"><b>1</b><span>Химический элемент и простое вещество</span><span aria-hidden="true">→</span></a></li>
 <li><select aria-label="Количество заданий типа 2"><option>0</option><option>1</option><option>2</option></select><a href="archive.html?type=2"><b>2</b><span>Строение атома и периодическая система</span><span aria-hidden="true">→</span></a></li>
 <li><select aria-label="Количество заданий типа 3"><option>0</option><option>1</option><option>2</option></select><a href="archive.html?type=3"><b>3</b><span>Периодические закономерности</span><span aria-hidden="true">→</span></a></li>
@@ -97,7 +97,16 @@ f.onsubmit=e=>{
 <li><select aria-label="Количество заданий типа 23"><option>0</option><option>1</option><option>2</option></select><a href="archive.html?type=23"><b>23</b><span>Практическое задание</span><span aria-hidden="true">→</span></a></li></ol></nav>
 
 <a id="variants" href="variant-1.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 1 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a>
-<a href="variant-2.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 2 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a><section id="training" style="margin-top:24px"><div><b>МИНИ-ТРЕНАЖЁР</b><h2 style="margin:8px 0">Проверь себя</h2>5 вопросов с разбором ответов</div>
+<a href="variant-2.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 2 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a><a href="variant-21.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 21 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a>
+<a href="variant-22.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 22 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a>
+<a href="variant-23.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 23 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a>
+<a href="variant-24.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 24 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a>
+<a href="variant-25.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 25 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a>
+<a href="variant-26.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 26 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a>
+<a href="variant-27.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 27 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a>
+<a href="variant-28.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 28 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a>
+<a href="variant-29.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 29 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a>
+<a href="variant-30.html" style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:#d9f8ef;color:#11493c;padding:20px 24px;border-radius:20px;text-decoration:none"><div><strong>Вариант 30 · ОГЭ по химии</strong><br><span style="font-size:15px">23 задания · Печать варианта</span></div><span aria-hidden="true" style="font-size:26px">→</span></a><section id="training" style="margin-top:24px"><div><b>МИНИ-ТРЕНАЖЁР</b><h2 style="margin:8px 0">Проверь себя</h2>5 вопросов с разбором ответов</div>
 <svg viewBox="0 0 180 150" aria-hidden="true"><g fill="none" stroke="#afaaff" stroke-width="2" transform="translate(90 75)"><ellipse rx="87" ry="31"/><ellipse rx="87" ry="31" transform="rotate(58)"/><ellipse rx="87" ry="31" transform="rotate(-58)"/></g><circle cx="90" cy="75" r="17" fill="#87f3cf"/><circle cx="20" cy="57" r="7" fill="#ffc676"/><circle cx="134" cy="148" r="9" fill="#87f3cf"/><circle cx="130" cy="8" r="7" fill="#fff"/></svg></section><main><a id="qid" style="float:right;color:#473bba;font-weight:700"></a><small id="topic"></small><progress max="5" value="0" id="bar" aria-label="Вопросов пройдено"></progress><h2 tabindex="-1" id="title"></h2><div id="options"></div><p role="status" id="note"></p><button hidden id="next">Дальше →</button></main>
 <footer><small>Авторские задания для подготовки к ОГЭ</small></footer>
 <script>
@@ -135,7 +144,8 @@ render()
 function choose(counts){
  const result=[]
  for(let i=1;i<=23;i++){
- const ids=Math.random()<.5?[i,i+23]:[i+23,i]
+ const ids=[i,i+23,...Array.from({length:10},(_,k)=>465+k*23+i)]
+ for(let j=ids.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[ids[j],ids[k]]=[ids[k],ids[j]]}
  if(i===18){
  ids.forEach((id,j)=>{if(j<counts[17])result.push(id);if(j<counts[18])result.push(id+1)})
  i++

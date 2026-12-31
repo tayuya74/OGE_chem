@@ -36,7 +36,7 @@ field.onkeydown=e=>{if(e.key==='Escape'){msg.textContent='';field.blur()}}
 f.onsubmit=e=>{
  e.preventDefault()
  const value=field.value.trim().replace(/^№\s*/,'')
- if(!/^\d{1,4}$/.test(value)||+value<1||+value>51){msg.textContent='Введите номер из архива от 1 до 51';field.focus();return}
+ if(!/^\d{1,4}$/.test(value)||+value<1||(+value>51&&+value<466||+value>695)){msg.textContent='Введите номер из архива от 1 до 51 или от 466 до 695';field.focus();return}
  location.href='check.html?id='+String(+value).padStart(4,'0')
 }
 })()
@@ -64,7 +64,7 @@ f.onsubmit=e=>{
 <article id="solution"><small id="kind">Ответ</small><div id="result"></div><p id="why"></p><small id="credit"></small></article>
 <div class="links"><a id="prevId"></a><a id="original">К теме</a><a id="nextId"></a></div>
 <div id="tasks"></div><footer>© 2027. ООО «Издательство «Национальное образование».<br>Копирование, распространение и использование в коммерческих целях без письменного разрешения правообладателя не допускается</footer></div>
-<script>
+<link rel="stylesheet" href="collection.css"><script src="collection.js"></script><script>
 const banks=[(()=>{const pick='Запишите номера выбранных ответов.',match=': к каждой позиции, обозначенной буквой, подберите соответствующую позицию, обозначенную цифрой.',calc='При проведении расчётов для всех элементов, кроме хлора, используйте значения относительных атомных масс, выраженные целыми числами (A<sub>r</sub>(Cl) = 35,5).'
 const q=[null,
 ['Выберите два утверждения, в которых говорится о хлоре как о простом веществе.','Хлор входит в состав некоторых отбеливающих средств.|В свободном состоянии хлор не встречается в природе из-за высокой химической активности.|Основной источник хлора для человека — поваренная соль.|Хлор реагирует со многими металлами.|Минимальная потребность человека в хлоре составляет около 800 мг в сутки.',pick],
@@ -208,14 +208,14 @@ get('credit').textContent=v===2?'Вариант 2 · с. 225 · Критерии
 get('credit').insertAdjacentHTML('beforebegin','<div class="key"><h4>Элементы ответа</h4>'+solution+'<details open><summary>Критерии оценивания</summary><div>Допускаются иные формулировки ответа, не искажающие его смысла.'+criteria+'</div></details></div>')
 }
 function display(id){
-if(!Number.isInteger(id)||id<1||id>51){get('sheet').innerHTML='<h1>Задание не найдено</h1>Введите в шапке номер от 1 до 51.';return}
-const mini=id>46, num=mini?id-46:(id-1)%23+1,v=id>23?2:1,bank=banks[v-1]
+if(!Number.isInteger(id)||id<1||id>51&&!ogeCollection.byId(id)){get('sheet').innerHTML='<h1>Задание не найдено</h1>Введите в шапке номер от 1 до 51 или от 466 до 695.';return}
+const extra=ogeCollection.byId(id),mini=id>46&&!extra,num=extra?.type??(mini?id-46:(id-1)%23+1),v=extra?.v??(id>23?2:1),bank=extra?ogeCollection.bank(v):banks[v-1]
 get('label').textContent=document.title='Задание № '+fmt(id)
 get('source').textContent=mini?'Мини-тренажёр · Вопрос '+num:'Вариант '+v+' · Тип '+num
 get('original').href=mini?'./#training':'archive.html?type='+num
 if(mini)get('original').textContent='К тренажёру'
-for(const [el,n,txt] of [['prevId',id-1,'← № '+fmt(id-1)],['nextId',id+1,'№ '+fmt(id+1)+' →']]){
- if(n>0&&n<=51){get(el).href='?id='+fmt(n);get(el).textContent=txt}
+for(const [el,n,txt] of [['prevId',(id===466?51:id-1),'← № '+fmt((id===466?51:id-1))],['nextId',(id===51?466:id+1),'№ '+fmt((id===51?466:id+1))+' →']]){
+ if(n>0&&n<=695){get(el).href='?id='+fmt(n);get(el).textContent=txt}
 }
 let answer
 if(mini){
@@ -228,6 +228,7 @@ if(mini){
  get('tasks').innerHTML=bank.card(num)
  if(num===2&&bank.draw)bank.draw(document.querySelector('canvas'))
  if(num===19)get('tasks').insertAdjacentHTML('beforebegin','<p><a href="?id='+fmt(id-1)+'">Расчёт из задания 18</a></p>')
+ if(extra){get('solution').hidden=true;return}
  if(num>=20)return openKey(num,v)
  if(num>=20)get('kind').textContent='Пример решения'
  if(num<=19){

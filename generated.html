@@ -36,7 +36,7 @@ field.onkeydown=e=>{if(e.key==='Escape'){msg.textContent='';field.blur()}}
 f.onsubmit=e=>{
  e.preventDefault()
  const value=field.value.trim().replace(/^№\s*/,'')
- if(!/^\d{1,4}$/.test(value)||+value<1||+value>51){msg.textContent='Введите номер из архива от 1 до 51';field.focus();return}
+ if(!/^\d{1,4}$/.test(value)||+value<1||(+value>51&&+value<466||+value>695)){msg.textContent='Введите номер из архива от 1 до 51 или от 466 до 695';field.focus();return}
  location.href='check.html?id='+String(+value).padStart(4,'0')
 }
 })()
@@ -69,7 +69,7 @@ f.onsubmit=e=>{
 @media print{#holstTools{display:none!important}}
 </style>
 <div id="holstTools"><strong>Для доски «Холст»</strong><button id="boardSet" disabled>Вариант картинкой</button><button id="saveSet" disabled>Скачать PNG</button></div><small id="state"></small><div class="jump"></div><div id="tasks"></div><footer>© 2027. ООО «Издательство «Национальное образование».<br>Копирование, распространение и использование в коммерческих целях без письменного разрешения правообладателя не допускается</footer></div>
-<script>
+<link rel="stylesheet" href="collection.css"><script src="collection.js"></script><script>
 const banks=[(()=>{const pick='Запишите номера выбранных ответов.',match=': к каждой позиции, обозначенной буквой, подберите соответствующую позицию, обозначенную цифрой.',calc='При проведении расчётов для всех элементов, кроме хлора, используйте значения относительных атомных масс, выраженные целыми числами (A<sub>r</sub>(Cl) = 35,5).'
 const q=[null,
 ['Выберите два утверждения, в которых говорится о хлоре как о простом веществе.','Хлор входит в состав некоторых отбеливающих средств.|В свободном состоянии хлор не встречается в природе из-за высокой химической активности.|Основной источник хлора для человека — поваренная соль.|Хлор реагирует со многими металлами.|Минимальная потребность человека в хлоре составляет около 800 мг в сутки.',pick],
@@ -165,7 +165,7 @@ return {card,instructions,previous:q[18][0],draw:null}})()]
 const params=new URLSearchParams(location.search),ids=(params.get('ids')||'').split(',').map(Number)
 const state=document.getElementById('state'),tasks=document.getElementById('tasks'),jump=document.querySelector('.jump')
 function build(){
- if(ids.length>46||new Set(ids).size!==ids.length||ids.some(i=>!Number.isInteger(i)||i<1||i>46)){state.textContent='Выберите задания на главной странице.';return}
+ if(ids.length>46||new Set(ids).size!==ids.length||ids.some(i=>!Number.isInteger(i)||i<1||i>46&&!ogeCollection.byId(i))){state.textContent='Выберите задания на главной странице.';return}
  const key='oge-set-'+location.search
  let values={},stored=true
  try{values=JSON.parse(localStorage.getItem(key)||'{}')}catch{stored=false}
@@ -176,7 +176,7 @@ function build(){
  state.textContent='Заполнено '+total+' из '+ids.length+(stored?' · Ответы сохраняются в этом браузере':' · Сохранение недоступно')
  }
  ids.forEach((id,j)=>{
- const type=(id-1)%23+1,v=id>23?2:1,bank=banks[v-1],num=j+1
+ const extra=ogeCollection.byId(id),type=extra?.type??((id-1)%23+1),v=extra?.v??(id>23?2:1),bank=extra?ogeCollection.bank(v):banks[v-1],num=j+1
  const a=document.createElement('a');a.textContent=num;a.href='#item-'+num;jump.append(a)
  const parent=document.createElement('div')
  parent.innerHTML=bank.card(type)
@@ -217,8 +217,8 @@ function boardCard(source){
  const heading=box.querySelector('h3')
  heading.textContent=source.querySelector('h3').firstChild.textContent.trim()+' · '+source.querySelector('.id').textContent
  const id=ids[Number(source.id.slice(5))-1]
- if(id%23===19){
-  heading.insertAdjacentHTML('afterend','<p><b>Для расчёта используйте задание 18.</b> '+banks[id>23?1:0].previous+'</p>')
+ const extra=ogeCollection.byId(id);if((extra?.type??(id%23))===19){
+  heading.insertAdjacentHTML('afterend','<p><b>Для расчёта используйте задание 18.</b> '+(extra?ogeCollection.bank(extra.v):banks[id>23?1:0]).previous+'</p>')
  }
  const cell=box.querySelector('[data-element-cell]')
  const canvas=box.querySelector('canvas')
