@@ -165,7 +165,7 @@ return {card,instructions,previous:q[18][0],draw:null}})()]
 const params=new URLSearchParams(location.search),ids=(params.get('ids')||'').split(',').map(Number)
 const state=document.getElementById('state'),tasks=document.getElementById('tasks'),jump=document.querySelector('.jump')
 function build(){
- if(ids.length>46||new Set(ids).size!==ids.length||ids.some(i=>!Number.isInteger(i)||i<1||i>46&&!ogeCollection.byId(i))){state.textContent='Выберите задания на главной странице.';return}
+ if(ids.length>46+ogeCollection.rows.length||new Set(ids).size!==ids.length||ids.some(i=>!Number.isInteger(i)||i<1||i>46&&!ogeCollection.byId(i))){state.textContent='Выберите задания на главной странице.';return}
  const key='oge-set-'+location.search
  let values={},stored=true
  try{values=JSON.parse(localStorage.getItem(key)||'{}')}catch{stored=false}
