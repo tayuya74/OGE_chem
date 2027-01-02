@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+(()=>{let root=document.documentElement,mode='dark'
+try{if(localStorage.getItem('oge-theme')==='light')mode='light'}catch{}
+if(self!==top){root.classList.add('framed');try{mode=parent.document.documentElement.dataset.theme||mode}catch{}}
+root.dataset.theme=mode
+})()
+</script><title>Теория • Химия ОГЭ</title><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="theme.css"><body class="reference"><div class="sitebar" role="banner"><div><a href="./">Химия • ОГЭ</a><a href="archive.html">Архив</a><a href="theory.html" aria-current="page">Теория</a><a href="tables.html">Таблицы</a><button type="button" id="themeSwitch" role="switch" aria-label="Тёмная тема"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"></svg><span></span></button></div></div>
+<style>
+#lookup{display:flex;flex-wrap:nowrap;position:relative;align-items:center;gap:0;max-width:215px;min-width:0;margin:0}
+#lookup input{width:135px;min-width:0;flex:1;padding:9px 10px;margin:0;font:16px system-ui;text-align:left;background:#fff;color:#202947;border:1px solid #aeb6d1;border-radius:10px 0 0 10px;height:40px}
+#lookup button{width:auto;margin:0;height:40px;padding:0 12px;border:0;border-radius:0 10px 10px 0;background:#443b9e;color:white;font:600 14px system-ui;cursor:pointer}
+#lookup button:hover{background:#564abd}
+#lookup output:not(:empty){position:absolute;top:44px;right:0;width:235px;max-width:85vw;padding:12px;background:#472938;color:#ffe4eb;border-radius:10px;box-shadow:0 4px 14px #0003;font:15px system-ui}
+@media screen{html[data-theme=dark] #lookup input{background:#191d26;color:#d4d7e2;border-color:#485062}html[data-theme=dark] #lookup button{background:#454875;color:#e3e5f4}}
+@media(max-width:640px){.sitebar>div{height:auto;min-height:100px;flex-wrap:wrap;gap:6px;padding-block:6px!important}#lookup{order:5;flex:1 0 100%;max-width:none}#lookup input{width:100%}.home .build{top:104px}html{scroll-padding-top:126px}}
+</style>
+<script>
+(()=>{
+const f=document.createElement('form')
+f.id='lookup';f.setAttribute('role','search');f.setAttribute('aria-label','Проверка по номеру')
+f.innerHTML='<input aria-label="Номер задания в архиве" placeholder="№ задания" inputmode="numeric" autocomplete="off" maxlength="12"><button type="submit">Найти</button><output role="status"></output>'
+const btn=document.getElementById('themeSwitch')
+btn.before(f)
+const field=f.querySelector('input'),msg=f.querySelector('output')
+field.oninput=()=>msg.textContent=''
+field.onfocus=()=>field.select()
+field.onkeydown=e=>{if(e.key==='Escape'){msg.textContent='';field.blur()}}
+f.onsubmit=e=>{
+ e.preventDefault()
+ const value=field.value.trim().replace(/^№\s*/,'')
+ if(!/^\d{1,4}$/.test(value)||+value<1||+value>695){msg.textContent='Введите номер из архива от 1 до 695';field.focus();return}
+ location.href='check.html?id='+String(+value).padStart(4,'0')
+}
+})()
+</script>
+<script>
+(()=>{
+ const btn=document.getElementById('themeSwitch'),root=document.documentElement
+ function apply(value){
+ const dark=value!=='light'
+ root.dataset.theme=dark?'dark':'light'
+ btn.setAttribute('aria-checked',String(dark))
+ btn.title=dark?'Включить светлую тему':'Включить тёмную тему'
+ btn.querySelector('span').textContent=dark?'Тёмная':'Светлая'
+ btn.querySelector('svg').innerHTML=dark?'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/>'
+ document.querySelectorAll('iframe').forEach(f=>{try{f.contentDocument.documentElement.dataset.theme=root.dataset.theme}catch{}})
+ }
+ apply(root.dataset.theme)
+ btn.onclick=()=>{apply(root.dataset.theme==='dark'?'light':'dark');try{localStorage.setItem('oge-theme',root.dataset.theme)}catch{}}
+ window.addEventListener('storage',e=>{if(e.key==='oge-theme')apply(e.newValue)})
+ window.addEventListener('pageshow',()=>{try{const val=localStorage.getItem('oge-theme');if(val)apply(val)}catch{}})
+})()
+</script>
+
+<main><h1>Теория</h1>
+<details open><summary>Строение атома</summary>
+<p>Порядковый номер элемента равен числу протонов. В нейтральном атоме столько же электронов. Чтобы найти число нейтронов, вычтите порядковый номер из массового числа изотопа.</p><p class="example">У атома ²³Na 11 протонов, 11 электронов и 23 − 11 = 12 нейтронов. Ион Na⁺ потерял один электрон, поэтому у него осталось 10 электронов.</p>
+<a href="archive.html?type=2">Решать задания типа 2 →</a>
+</details>
+<details ><summary>Степени окисления</summary>
+<p>Сумма степеней окисления всех атомов в частице равна её заряду. У атомов в простом веществе степень окисления равна нулю.</p><p class="example">В SO₄²⁻ у кислорода степень окисления −2. Для серы получаем x + 4 · (−2) = −2, откуда x = +6.</p>
+<a href="archive.html?type=4">Решать задания типа 4 →</a>
+</details>
+<details ><summary>Химическая связь</summary>
+<p>При ковалентной связи атомы образуют общие электронные пары. При ионной связи противоположно заряженные ионы притягиваются друг к другу.</p><p class="example">В Cl₂ связь ковалентная неполярная. В HCl общая пара смещена к хлору, поэтому связь полярная. В кристалле NaCl связь ионная.</p>
+<a href="archive.html?type=5">Решать задания типа 5 →</a>
+</details>
+<details ><summary>Классы неорганических веществ</summary>
+<p>Оксиды состоят из двух элементов, один из которых кислород со степенью окисления −2. В составе оснований есть катионы металла и гидроксид-ионы. В средних солях все атомы водорода кислоты, способные замещаться, заменены катионами металла или аммония.</p><p class="example">CaO — оксид, Ca(OH)₂ — основание, H₂CO₃ — кислота, CaCO₃ — соль.</p>
+<a href="archive.html?type=7">Решать задания типа 7 →</a>
+</details>
+<details ><summary>Ионные уравнения и осадки</summary>
+<p>Разложите растворимые сильные электролиты на ионы. Осадки, газы и воду запишите целиком. Сократите одинаковые ионы в обеих частях уравнения.</p><p class="example">При смешивании растворов AgNO₃ и NaCl образуется осадок AgCl. Ионы Na⁺ и NO₃⁻ сокращаются. Остаётся Ag⁺ + Cl⁻ → AgCl↓.</p>
+<a href="archive.html?type=14">Решать задания типа 14 →</a>
+</details>
+<details ><summary>Окисление и восстановление</summary>
+<p>Восстановитель отдаёт электроны, и его степень окисления повышается. Окислитель принимает электроны, и его степень окисления понижается.</p><p class="example">В реакции Zn + CuSO₄ → ZnSO₄ + Cu цинк отдаёт два электрона и служит восстановителем. Ион Cu²⁺ принимает их и служит окислителем.</p>
+<a href="archive.html?type=15">Решать задания типа 15 →</a>
+</details>
+<details ><summary>Массовая доля элемента</summary>
+<p>Умножьте относительную атомную массу элемента на число его атомов в формуле. Разделите результат на относительную молекулярную массу вещества и умножьте на 100 %.</p><p class="example">Для воды Mᵣ(H₂O) = 2 · 1 + 16 = 18. Массовая доля кислорода равна 16 / 18 · 100 % ≈ 88,9 %.</p>
+<a href="archive.html?type=18">Решать задания типа 18 →</a>
+</details>
+<details ><summary>Массовая доля вещества в растворе</summary>
+<p>Разделите массу растворённого вещества на массу всего раствора. Для ответа в процентах умножьте полученную долю на 100 %.</p><p class="example">В 90 г воды растворили 10 г соли. Масса раствора равна 100 г, поэтому доля соли равна 10 / 100 · 100 % = 10 %.</p>
+<a href="archive.html?type=19">Решать задания типа 19 →</a>
+</details></main></body></html>

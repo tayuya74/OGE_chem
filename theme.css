@@ -45,4 +45,8 @@ html[data-theme=dark] canvas{filter:invert(.83)}
 html[data-theme=dark] progress{accent-color:#898fbf}
 html[data-theme=dark] :focus-visible{outline:2px solid #a2b9d1;outline-offset:2px}
 html[data-theme=dark] ::selection{background:#465675;color:#e0e4ee}
-}
+}.sitebar a{white-space:nowrap}
+.sitebar a[aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+@media(max-width:760px){.sitebar>div{gap:10px;font-size:14px}#themeSwitch span{display:none}#themeSwitch{padding:9px}#themeSwitch svg{display:block}}
+@media(max-width:430px){.sitebar>div{gap:7px;font-size:13px}#themeSwitch{padding:6px}}
+@media(max-width:370px){.sitebar>div{gap:5px;font-size:12px}.sitebar a:first-child{white-space:normal;max-width:56px}}
