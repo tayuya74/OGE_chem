@@ -12,5 +12,5 @@
 .collection .over small{position:absolute;bottom:67%;left:0;width:100%;font-size:.65em}
 .collection .heat{position:relative}
 .collection .heat:before{content:"t°";font-style:italic;position:absolute;top:-.65em;font-size:.7em;left:15%}
-@media(max-width:680px){.collection .pair{display:block}.collection .cols,.collection .three{columns:1}.collection .lab{font-size:12px}.collection .lab td{padding:3px}}
+@media(max-width:680px){.collection .cols,.collection .three{columns:1}.collection .lab{font-size:12px}.collection .lab td{padding:3px}}
 @media print{.collection .lab,.collection svg{break-inside:avoid}}
